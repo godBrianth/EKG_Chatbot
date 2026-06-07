@@ -54,6 +54,8 @@ class User(UserBase, table=True):
         sa_type=DateTime(timezone=True),  # type: ignore
     )
     items: list["Item"] = Relationship(back_populates="owner", cascade_delete=True)
+    chat_sessions: list["ChatSession"] = Relationship(back_populates="user", cascade_delete=True)
+    course_progresses: list["UserCourseProgress"] = Relationship(back_populates="user", cascade_delete=True)
 
 
 # Properties to return via API, id is always required
@@ -107,6 +109,119 @@ class ItemsPublic(SQLModel):
     data: list[ItemPublic]
     count: int
 
+
+# Chat History Models
+class ChatSessionBase(SQLModel):
+    title: str = Field(min_length=1, max_length=255)
+
+class ChatSessionCreate(ChatSessionBase):
+    pass
+
+class ChatSession(ChatSessionBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    created_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),
+    )
+    user_id: uuid.UUID = Field(
+        foreign_key="user.id", nullable=False, ondelete="CASCADE"
+    )
+    user: User | None = Relationship(back_populates="chat_sessions")
+    messages: list["ChatMessage"] = Relationship(back_populates="session", cascade_delete=True)
+
+class ChatSessionPublic(ChatSessionBase):
+    id: uuid.UUID
+    user_id: uuid.UUID
+    created_at: datetime | None = None
+
+class ChatSessionsPublic(SQLModel):
+    data: list[ChatSessionPublic]
+    count: int
+
+from enum import Enum
+
+class CourseProgressStatus(str, Enum):
+    COMPLETED = "completed"
+    IN_PROGRESS = "in_progress"
+
+class UserCourseProgressBase(SQLModel):
+    course_id: str = Field(index=True)
+    status: CourseProgressStatus = Field(default=CourseProgressStatus.COMPLETED)
+
+class UserCourseProgressCreate(UserCourseProgressBase):
+    pass
+
+class UserCourseProgress(UserCourseProgressBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    created_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),
+    )
+    user_id: uuid.UUID = Field(
+        foreign_key="user.id", nullable=False, ondelete="CASCADE"
+    )
+    user: User | None = Relationship(back_populates="course_progresses")
+
+class UserCourseProgressPublic(UserCourseProgressBase):
+    id: uuid.UUID
+    user_id: uuid.UUID
+    created_at: datetime | None = None
+
+class UserCourseProgressesPublic(SQLModel):
+    data: list[UserCourseProgressPublic]
+    count: int
+
+class ChatMessageBase(SQLModel):
+    role: str = Field(max_length=50) # "user" or "assistant"
+    content: str
+
+class ChatMessageCreate(ChatMessageBase):
+    pass
+
+class ChatMessage(ChatMessageBase, table=True):
+    id: uuid.UUID = Field(default_factory=uuid.uuid4, primary_key=True)
+    created_at: datetime | None = Field(
+        default_factory=get_datetime_utc,
+        sa_type=DateTime(timezone=True),
+    )
+    session_id: uuid.UUID = Field(
+        foreign_key="chatsession.id", nullable=False, ondelete="CASCADE"
+    )
+    session: ChatSession | None = Relationship(back_populates="messages")
+
+class ChatMessagePublic(ChatMessageBase):
+    id: uuid.UUID
+    session_id: uuid.UUID
+    created_at: datetime | None = None
+
+class ChatMessagesPublic(SQLModel):
+    data: list[ChatMessagePublic]
+    count: int
+
+# Course Models (from Neo4j)
+class CoursePublic(SQLModel):
+    id: str
+    name: str
+    credits: str | int | None = None
+    description: str | None = None
+
+class CoursesPublic(SQLModel):
+    data: list[CoursePublic]
+    count: int
+
+# Roadmap Graph Models
+class RoadmapNode(SQLModel):
+    id: str
+    name: str
+
+class RoadmapEdge(SQLModel):
+    source: str
+    target: str
+    type: str
+
+class RoadmapGraph(SQLModel):
+    nodes: list[RoadmapNode]
+    edges: list[RoadmapEdge]
 
 # Generic message
 class Message(SQLModel):

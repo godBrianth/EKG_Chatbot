@@ -3,7 +3,168 @@
 import type { CancelablePromise } from './core/CancelablePromise';
 import { OpenAPI } from './core/OpenAPI';
 import { request as __request } from './core/request';
-import type { ItemsReadItemsData, ItemsReadItemsResponse, ItemsCreateItemData, ItemsCreateItemResponse, ItemsReadItemData, ItemsReadItemResponse, ItemsUpdateItemData, ItemsUpdateItemResponse, ItemsDeleteItemData, ItemsDeleteItemResponse, LoginLoginAccessTokenData, LoginLoginAccessTokenResponse, LoginTestTokenResponse, LoginRecoverPasswordData, LoginRecoverPasswordResponse, LoginResetPasswordData, LoginResetPasswordResponse, LoginRecoverPasswordHtmlContentData, LoginRecoverPasswordHtmlContentResponse, PrivateCreateUserData, PrivateCreateUserResponse, UsersReadUsersData, UsersReadUsersResponse, UsersCreateUserData, UsersCreateUserResponse, UsersReadUserMeResponse, UsersDeleteUserMeResponse, UsersUpdateUserMeData, UsersUpdateUserMeResponse, UsersUpdatePasswordMeData, UsersUpdatePasswordMeResponse, UsersRegisterUserData, UsersRegisterUserResponse, UsersReadUserByIdData, UsersReadUserByIdResponse, UsersUpdateUserData, UsersUpdateUserResponse, UsersDeleteUserData, UsersDeleteUserResponse, UtilsTestEmailData, UtilsTestEmailResponse, UtilsHealthCheckResponse } from './types.gen';
+import type { ChatTestModelsResponse, ChatCreateChatSessionData, ChatCreateChatSessionResponse, ChatReadChatSessionsData, ChatReadChatSessionsResponse, ChatDeleteChatSessionData, ChatDeleteChatSessionResponse, ChatReadChatMessagesData, ChatReadChatMessagesResponse, ChatStreamChatMessageData, ChatStreamChatMessageResponse, CoursesGetRoadmapResponse, CoursesReadCoursesData, CoursesReadCoursesResponse, ItemsReadItemsData, ItemsReadItemsResponse, ItemsCreateItemData, ItemsCreateItemResponse, ItemsReadItemData, ItemsReadItemResponse, ItemsUpdateItemData, ItemsUpdateItemResponse, ItemsDeleteItemData, ItemsDeleteItemResponse, LoginLoginAccessTokenData, LoginLoginAccessTokenResponse, LoginTestTokenResponse, LoginRecoverPasswordData, LoginRecoverPasswordResponse, LoginResetPasswordData, LoginResetPasswordResponse, LoginRecoverPasswordHtmlContentData, LoginRecoverPasswordHtmlContentResponse, PrivateCreateUserData, PrivateCreateUserResponse, ProgressReadProgressData, ProgressReadProgressResponse, ProgressUpdateProgressData, ProgressUpdateProgressResponse, ProgressDeleteProgressData, ProgressDeleteProgressResponse, UsersReadUsersData, UsersReadUsersResponse, UsersCreateUserData, UsersCreateUserResponse, UsersReadUserMeResponse, UsersDeleteUserMeResponse, UsersUpdateUserMeData, UsersUpdateUserMeResponse, UsersUpdatePasswordMeData, UsersUpdatePasswordMeResponse, UsersRegisterUserData, UsersRegisterUserResponse, UsersReadUserByIdData, UsersReadUserByIdResponse, UsersUpdateUserData, UsersUpdateUserResponse, UsersDeleteUserData, UsersDeleteUserResponse, UtilsTestEmailData, UtilsTestEmailResponse, UtilsHealthCheckResponse } from './types.gen';
+
+export class ChatService {
+    /**
+     * Test Models
+     * @returns unknown Successful Response
+     * @throws ApiError
+     */
+    public static testModels(): CancelablePromise<ChatTestModelsResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/chat/test-models'
+        });
+    }
+    
+    /**
+     * Create Chat Session
+     * Tạo một phiên chat mới.
+     * @param data The data for the request.
+     * @param data.requestBody
+     * @returns ChatSessionPublic Successful Response
+     * @throws ApiError
+     */
+    public static createChatSession(data: ChatCreateChatSessionData): CancelablePromise<ChatCreateChatSessionResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/chat/sessions',
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Chat Sessions
+     * Lấy danh sách các phiên chat của user hiện tại.
+     * @param data The data for the request.
+     * @param data.skip
+     * @param data.limit
+     * @returns ChatSessionsPublic Successful Response
+     * @throws ApiError
+     */
+    public static readChatSessions(data: ChatReadChatSessionsData = {}): CancelablePromise<ChatReadChatSessionsResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/chat/sessions',
+            query: {
+                skip: data.skip,
+                limit: data.limit
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Delete Chat Session
+     * Xóa một phiên chat.
+     * @param data The data for the request.
+     * @param data.sessionId
+     * @returns unknown Successful Response
+     * @throws ApiError
+     */
+    public static deleteChatSession(data: ChatDeleteChatSessionData): CancelablePromise<ChatDeleteChatSessionResponse> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/api/v1/chat/sessions/{session_id}',
+            path: {
+                session_id: data.sessionId
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Read Chat Messages
+     * Lấy danh sách tin nhắn của một phiên chat.
+     * @param data The data for the request.
+     * @param data.sessionId
+     * @returns ChatMessagesPublic Successful Response
+     * @throws ApiError
+     */
+    public static readChatMessages(data: ChatReadChatMessagesData): CancelablePromise<ChatReadChatMessagesResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/chat/sessions/{session_id}/messages',
+            path: {
+                session_id: data.sessionId
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Stream Chat Message
+     * Gửi tin nhắn và nhận phản hồi Streaming (Server-Sent Events).
+     * @param data The data for the request.
+     * @param data.sessionId
+     * @param data.requestBody
+     * @returns unknown Successful Response
+     * @throws ApiError
+     */
+    public static streamChatMessage(data: ChatStreamChatMessageData): CancelablePromise<ChatStreamChatMessageResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/chat/sessions/{session_id}/stream',
+            path: {
+                session_id: data.sessionId
+            },
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+}
+
+export class CoursesService {
+    /**
+     * Get Roadmap
+     * Retrieve the course roadmap graph (nodes and edges) from Neo4j.
+     * @returns RoadmapGraph Successful Response
+     * @throws ApiError
+     */
+    public static getRoadmap(): CancelablePromise<CoursesGetRoadmapResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/courses/roadmap'
+        });
+    }
+    
+    /**
+     * Read Courses
+     * Retrieve courses from Neo4j graph database.
+     * @param data The data for the request.
+     * @param data.skip
+     * @param data.limit
+     * @returns CoursesPublic Successful Response
+     * @throws ApiError
+     */
+    public static readCourses(data: CoursesReadCoursesData = {}): CancelablePromise<CoursesReadCoursesResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/courses/',
+            query: {
+                skip: data.skip,
+                limit: data.limit
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+}
 
 export class ItemsService {
     /**
@@ -18,7 +179,7 @@ export class ItemsService {
     public static readItems(data: ItemsReadItemsData = {}): CancelablePromise<ItemsReadItemsResponse> {
         return __request(OpenAPI, {
             method: 'GET',
-            url: '/api/v1/items/',
+            url: '/api/v1/items/items/',
             query: {
                 skip: data.skip,
                 limit: data.limit
@@ -40,7 +201,7 @@ export class ItemsService {
     public static createItem(data: ItemsCreateItemData): CancelablePromise<ItemsCreateItemResponse> {
         return __request(OpenAPI, {
             method: 'POST',
-            url: '/api/v1/items/',
+            url: '/api/v1/items/items/',
             body: data.requestBody,
             mediaType: 'application/json',
             errors: {
@@ -60,7 +221,7 @@ export class ItemsService {
     public static readItem(data: ItemsReadItemData): CancelablePromise<ItemsReadItemResponse> {
         return __request(OpenAPI, {
             method: 'GET',
-            url: '/api/v1/items/{id}',
+            url: '/api/v1/items/items/{id}',
             path: {
                 id: data.id
             },
@@ -82,7 +243,7 @@ export class ItemsService {
     public static updateItem(data: ItemsUpdateItemData): CancelablePromise<ItemsUpdateItemResponse> {
         return __request(OpenAPI, {
             method: 'PUT',
-            url: '/api/v1/items/{id}',
+            url: '/api/v1/items/items/{id}',
             path: {
                 id: data.id
             },
@@ -105,7 +266,7 @@ export class ItemsService {
     public static deleteItem(data: ItemsDeleteItemData): CancelablePromise<ItemsDeleteItemResponse> {
         return __request(OpenAPI, {
             method: 'DELETE',
-            url: '/api/v1/items/{id}',
+            url: '/api/v1/items/items/{id}',
             path: {
                 id: data.id
             },
@@ -235,6 +396,72 @@ export class PrivateService {
     }
 }
 
+export class ProgressService {
+    /**
+     * Read Progress
+     * Retrieve user's course progress.
+     * @param data The data for the request.
+     * @param data.skip
+     * @param data.limit
+     * @returns UserCourseProgressesPublic Successful Response
+     * @throws ApiError
+     */
+    public static readProgress(data: ProgressReadProgressData = {}): CancelablePromise<ProgressReadProgressResponse> {
+        return __request(OpenAPI, {
+            method: 'GET',
+            url: '/api/v1/progress/',
+            query: {
+                skip: data.skip,
+                limit: data.limit
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Update Progress
+     * Update or create progress for a specific course.
+     * @param data The data for the request.
+     * @param data.requestBody
+     * @returns UserCourseProgressPublic Successful Response
+     * @throws ApiError
+     */
+    public static updateProgress(data: ProgressUpdateProgressData): CancelablePromise<ProgressUpdateProgressResponse> {
+        return __request(OpenAPI, {
+            method: 'POST',
+            url: '/api/v1/progress/',
+            body: data.requestBody,
+            mediaType: 'application/json',
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+    
+    /**
+     * Delete Progress
+     * Remove progress for a specific course.
+     * @param data The data for the request.
+     * @param data.courseId
+     * @returns unknown Successful Response
+     * @throws ApiError
+     */
+    public static deleteProgress(data: ProgressDeleteProgressData): CancelablePromise<ProgressDeleteProgressResponse> {
+        return __request(OpenAPI, {
+            method: 'DELETE',
+            url: '/api/v1/progress/{course_id}',
+            path: {
+                course_id: data.courseId
+            },
+            errors: {
+                422: 'Validation Error'
+            }
+        });
+    }
+}
+
 export class UsersService {
     /**
      * Read Users
@@ -248,7 +475,7 @@ export class UsersService {
     public static readUsers(data: UsersReadUsersData = {}): CancelablePromise<UsersReadUsersResponse> {
         return __request(OpenAPI, {
             method: 'GET',
-            url: '/api/v1/users/',
+            url: '/api/v1/users/users/',
             query: {
                 skip: data.skip,
                 limit: data.limit
@@ -270,7 +497,7 @@ export class UsersService {
     public static createUser(data: UsersCreateUserData): CancelablePromise<UsersCreateUserResponse> {
         return __request(OpenAPI, {
             method: 'POST',
-            url: '/api/v1/users/',
+            url: '/api/v1/users/users/',
             body: data.requestBody,
             mediaType: 'application/json',
             errors: {
@@ -288,7 +515,7 @@ export class UsersService {
     public static readUserMe(): CancelablePromise<UsersReadUserMeResponse> {
         return __request(OpenAPI, {
             method: 'GET',
-            url: '/api/v1/users/me'
+            url: '/api/v1/users/users/me'
         });
     }
     
@@ -301,7 +528,7 @@ export class UsersService {
     public static deleteUserMe(): CancelablePromise<UsersDeleteUserMeResponse> {
         return __request(OpenAPI, {
             method: 'DELETE',
-            url: '/api/v1/users/me'
+            url: '/api/v1/users/users/me'
         });
     }
     
@@ -316,7 +543,7 @@ export class UsersService {
     public static updateUserMe(data: UsersUpdateUserMeData): CancelablePromise<UsersUpdateUserMeResponse> {
         return __request(OpenAPI, {
             method: 'PATCH',
-            url: '/api/v1/users/me',
+            url: '/api/v1/users/users/me',
             body: data.requestBody,
             mediaType: 'application/json',
             errors: {
@@ -336,7 +563,7 @@ export class UsersService {
     public static updatePasswordMe(data: UsersUpdatePasswordMeData): CancelablePromise<UsersUpdatePasswordMeResponse> {
         return __request(OpenAPI, {
             method: 'PATCH',
-            url: '/api/v1/users/me/password',
+            url: '/api/v1/users/users/me/password',
             body: data.requestBody,
             mediaType: 'application/json',
             errors: {
@@ -356,7 +583,7 @@ export class UsersService {
     public static registerUser(data: UsersRegisterUserData): CancelablePromise<UsersRegisterUserResponse> {
         return __request(OpenAPI, {
             method: 'POST',
-            url: '/api/v1/users/signup',
+            url: '/api/v1/users/users/signup',
             body: data.requestBody,
             mediaType: 'application/json',
             errors: {
@@ -376,7 +603,7 @@ export class UsersService {
     public static readUserById(data: UsersReadUserByIdData): CancelablePromise<UsersReadUserByIdResponse> {
         return __request(OpenAPI, {
             method: 'GET',
-            url: '/api/v1/users/{user_id}',
+            url: '/api/v1/users/users/{user_id}',
             path: {
                 user_id: data.userId
             },
@@ -398,7 +625,7 @@ export class UsersService {
     public static updateUser(data: UsersUpdateUserData): CancelablePromise<UsersUpdateUserResponse> {
         return __request(OpenAPI, {
             method: 'PATCH',
-            url: '/api/v1/users/{user_id}',
+            url: '/api/v1/users/users/{user_id}',
             path: {
                 user_id: data.userId
             },
@@ -421,7 +648,7 @@ export class UsersService {
     public static deleteUser(data: UsersDeleteUserData): CancelablePromise<UsersDeleteUserResponse> {
         return __request(OpenAPI, {
             method: 'DELETE',
-            url: '/api/v1/users/{user_id}',
+            url: '/api/v1/users/users/{user_id}',
             path: {
                 user_id: data.userId
             },
@@ -444,7 +671,7 @@ export class UtilsService {
     public static testEmail(data: UtilsTestEmailData): CancelablePromise<UtilsTestEmailResponse> {
         return __request(OpenAPI, {
             method: 'POST',
-            url: '/api/v1/utils/test-email/',
+            url: '/api/v1/utils/utils/test-email/',
             query: {
                 email_to: data.emailTo
             },
@@ -462,7 +689,7 @@ export class UtilsService {
     public static healthCheck(): CancelablePromise<UtilsHealthCheckResponse> {
         return __request(OpenAPI, {
             method: 'GET',
-            url: '/api/v1/utils/health-check/'
+            url: '/api/v1/utils/utils/health-check/'
         });
     }
 }

@@ -1,11 +1,7 @@
 import { Link } from "@tanstack/react-router"
+import { BrainCircuit } from "lucide-react"
 
-import { useTheme } from "@/components/theme-provider"
 import { cn } from "@/lib/utils"
-import icon from "/assets/images/fastapi-icon.svg"
-import iconLight from "/assets/images/fastapi-icon-light.svg"
-import logo from "/assets/images/fastapi-logo.svg"
-import logoLight from "/assets/images/fastapi-logo-light.svg"
 
 interface LogoProps {
   variant?: "full" | "icon" | "responsive"
@@ -18,43 +14,49 @@ export function Logo({
   className,
   asLink = true,
 }: LogoProps) {
-  const { resolvedTheme } = useTheme()
-  const isDark = resolvedTheme === "dark"
-
-  const fullLogo = isDark ? logoLight : logo
-  const iconLogo = isDark ? iconLight : icon
-
   const content =
     variant === "responsive" ? (
       <>
-        <img
-          src={fullLogo}
-          alt="FastAPI"
+        <div
           className={cn(
-            "h-6 w-auto group-data-[collapsible=icon]:hidden",
+            "flex items-center gap-2 group-data-[collapsible=icon]:hidden",
             className,
           )}
-        />
-        <img
-          src={iconLogo}
-          alt="FastAPI"
+        >
+          <div className="bg-gradient-to-tr from-primary to-accent p-1.5 rounded-lg shadow-sm">
+            <BrainCircuit className="w-5 h-5 text-white" />
+          </div>
+          <span className="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+            EKG Bot
+          </span>
+        </div>
+        <div
           className={cn(
-            "size-5 hidden group-data-[collapsible=icon]:block",
+            "hidden group-data-[collapsible=icon]:flex items-center justify-center",
             className,
           )}
-        />
+        >
+          <div className="bg-gradient-to-tr from-primary to-accent p-1.5 rounded-lg shadow-sm">
+            <BrainCircuit className="w-5 h-5 text-white" />
+          </div>
+        </div>
       </>
     ) : (
-      <img
-        src={variant === "full" ? fullLogo : iconLogo}
-        alt="FastAPI"
-        className={cn(variant === "full" ? "h-6 w-auto" : "size-5", className)}
-      />
+      <div className={cn("flex items-center gap-2", className)}>
+        <div className="bg-gradient-to-tr from-primary to-accent p-1.5 rounded-lg shadow-sm">
+          <BrainCircuit className="w-5 h-5 text-white" />
+        </div>
+        {variant === "full" && (
+          <span className="font-bold text-lg tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
+            EKG Bot
+          </span>
+        )}
+      </div>
     )
 
   if (!asLink) {
     return content
   }
 
-  return <Link to="/">{content}</Link>
+  return <Link to="/chat">{content}</Link>
 }

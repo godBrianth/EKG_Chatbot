@@ -9,6 +9,49 @@ export type Body_login_login_access_token = {
     client_secret?: (string | null);
 };
 
+export type ChatMessagePublic = {
+    role: string;
+    content: string;
+    id: string;
+    session_id: string;
+    created_at?: (string | null);
+};
+
+export type ChatMessagesPublic = {
+    data: Array<ChatMessagePublic>;
+    count: number;
+};
+
+export type ChatSessionCreate = {
+    title: string;
+};
+
+export type ChatSessionPublic = {
+    title: string;
+    id: string;
+    user_id: string;
+    created_at?: (string | null);
+};
+
+export type ChatSessionsPublic = {
+    data: Array<ChatSessionPublic>;
+    count: number;
+};
+
+export type CourseProgressStatus = 'completed' | 'in_progress';
+
+export type CoursePublic = {
+    id: string;
+    name: string;
+    credits?: (string | number | null);
+    description?: (string | null);
+};
+
+export type CoursesPublic = {
+    data: Array<CoursePublic>;
+    count: number;
+};
+
 export type HTTPValidationError = {
     detail?: Array<ValidationError>;
 };
@@ -52,6 +95,26 @@ export type PrivateUserCreate = {
     is_verified?: boolean;
 };
 
+export type RoadmapEdge = {
+    source: string;
+    target: string;
+    type: string;
+};
+
+export type RoadmapGraph = {
+    nodes: Array<RoadmapNode>;
+    edges: Array<RoadmapEdge>;
+};
+
+export type RoadmapNode = {
+    id: string;
+    name: string;
+};
+
+export type StreamChatRequest = {
+    message: string;
+};
+
 export type Token = {
     access_token: string;
     token_type?: string;
@@ -60,6 +123,24 @@ export type Token = {
 export type UpdatePassword = {
     current_password: string;
     new_password: string;
+};
+
+export type UserCourseProgressCreate = {
+    course_id: string;
+    status?: CourseProgressStatus;
+};
+
+export type UserCourseProgressesPublic = {
+    data: Array<UserCourseProgressPublic>;
+    count: number;
+};
+
+export type UserCourseProgressPublic = {
+    course_id: string;
+    status?: CourseProgressStatus;
+    id: string;
+    user_id: string;
+    created_at?: (string | null);
 };
 
 export type UserCreate = {
@@ -112,6 +193,49 @@ export type ValidationError = {
         [key: string]: unknown;
     };
 };
+
+export type ChatTestModelsResponse = (unknown);
+
+export type ChatCreateChatSessionData = {
+    requestBody: ChatSessionCreate;
+};
+
+export type ChatCreateChatSessionResponse = (ChatSessionPublic);
+
+export type ChatReadChatSessionsData = {
+    limit?: number;
+    skip?: number;
+};
+
+export type ChatReadChatSessionsResponse = (ChatSessionsPublic);
+
+export type ChatDeleteChatSessionData = {
+    sessionId: string;
+};
+
+export type ChatDeleteChatSessionResponse = (unknown);
+
+export type ChatReadChatMessagesData = {
+    sessionId: string;
+};
+
+export type ChatReadChatMessagesResponse = (ChatMessagesPublic);
+
+export type ChatStreamChatMessageData = {
+    requestBody: StreamChatRequest;
+    sessionId: string;
+};
+
+export type ChatStreamChatMessageResponse = (unknown);
+
+export type CoursesGetRoadmapResponse = (RoadmapGraph);
+
+export type CoursesReadCoursesData = {
+    limit?: number;
+    skip?: number;
+};
+
+export type CoursesReadCoursesResponse = (CoursesPublic);
 
 export type ItemsReadItemsData = {
     limit?: number;
@@ -176,6 +300,25 @@ export type PrivateCreateUserData = {
 };
 
 export type PrivateCreateUserResponse = (UserPublic);
+
+export type ProgressReadProgressData = {
+    limit?: number;
+    skip?: number;
+};
+
+export type ProgressReadProgressResponse = (UserCourseProgressesPublic);
+
+export type ProgressUpdateProgressData = {
+    requestBody: UserCourseProgressCreate;
+};
+
+export type ProgressUpdateProgressResponse = (UserCourseProgressPublic);
+
+export type ProgressDeleteProgressData = {
+    courseId: string;
+};
+
+export type ProgressDeleteProgressResponse = (unknown);
 
 export type UsersReadUsersData = {
     limit?: number;
