@@ -35,7 +35,7 @@
     "@tanstack/react-table": "^8.21.3",
     "@types/dagre": "^0.7.54",
     "@xyflow/react": "^12.10.2",
-    "axios": "1.13.5",
+    "axios": "1.17.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "dagre": "^0.8.5",
